@@ -1,0 +1,11 @@
+{"errors": []}
+{"errors": []}
+{"errors": []}
+{
+  "slides": 3,
+  "issues": [],
+  "limitations": "Approximate text metrics; containment heuristic; axis-aligned connectors only; no inherited styles or complex group analysis. Visual review required."
+}
+{"errors": [], "scope": "Per-slide text presence, notes, native table cells, chart labels/values; not semantic fact checking."}
+convert /workspace/scratch/9de092d9b6ee/technical-learning-work/builds/v002/deck.pptx as a Impress document -> /tmp/tmpoigx0c3r/deck.pdf using filter : impress_pdf_Export
+/workspace/scratch/9de092d9b6ee/technical-learning-work/builds/v002

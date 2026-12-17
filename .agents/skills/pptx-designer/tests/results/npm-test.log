@@ -1,0 +1,38 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pptx-designer@0.3.0 test
+> python tests/smoke.py && python tests/test_plan.py && python tests/test_enterprise.py
+
+{"errors": []}
+{
+  "slides": 5,
+  "issues": [],
+  "limitations": "Approximate text metrics; containment heuristic; axis-aligned connectors only; no inherited styles or complex group analysis. Visual review required."
+}
+{"errors": []}
+{
+  "slides": 5,
+  "issues": [],
+  "limitations": "Approximate text metrics; containment heuristic; axis-aligned connectors only; no inherited styles or complex group analysis. Visual review required."
+}
+{
+  "slides": 1,
+  "issues": [
+    {
+      "level": "error",
+      "page": 0,
+      "rule": "aspect-ratio",
+      "message": "Aspect ratio not 16:9"
+    },
+    {
+      "level": "error",
+      "page": 1,
+      "rule": "out-of-bounds",
+      "message": "Out of bounds: TextBox 1"
+    }
+  ],
+  "limitations": "Approximate text metrics; containment heuristic; axis-aligned connectors only; no inherited styles or complex group analysis. Visual review required."
+}
+Smoke tests passed
+Plan tests passed
+Enterprise tests passed: 8 positive plans, 14 negative plans, per-slide generation, invalid build and unbuilt publish.

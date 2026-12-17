@@ -1,0 +1,17 @@
+# Local environments and generated tool state
+.venv/
+**/.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pptx-node/
+.lo-*/
+.lo-wrapper/
+playwright-build/
+published/
+.clone-temp/
+.exec-recovery-test
+
+# Temporary Office files
+~$*.pptx
+*.tmp

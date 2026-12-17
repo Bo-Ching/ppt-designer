@@ -1,0 +1,177 @@
+{
+  "title": "Enterprise PPT generation",
+  "theme": "corporate-report",
+  "mode": "adaptive",
+  "slides": [
+    {
+      "id": "overview",
+      "layout": "components",
+      "title": "Controlled presentation workflow",
+      "subtitle": "The shared design system applies across all slides",
+      "components": [
+        {
+          "type": "process-flow",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 12,
+            "rowSpan": 4
+          },
+          "steps": [
+            "Plan",
+            "Validate",
+            "Render",
+            "Review"
+          ]
+        },
+        {
+          "type": "code-block",
+          "region": {
+            "col": 0,
+            "row": 4,
+            "colSpan": 6,
+            "rowSpan": 8
+          },
+          "title": "Build command",
+          "code": "python scripts/build.py deck.json work\n# Review previews before publishing",
+          "highlight": [
+            1
+          ]
+        },
+        {
+          "type": "bullet-list",
+          "region": {
+            "col": 6,
+            "row": 4,
+            "colSpan": 6,
+            "rowSpan": 8
+          },
+          "title": "Delivery requirements",
+          "items": [
+            "Editable PowerPoint",
+            "Approved brand colors",
+            "Content and visual review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metrics",
+      "layout": "components",
+      "title": "Illustrative project status",
+      "subtitle": "Synthetic test data only",
+      "components": [
+        {
+          "type": "kpi",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 5,
+            "rowSpan": 5
+          },
+          "label": "Completed tasks",
+          "value": "8 / 10",
+          "detail": "Illustrative status"
+        },
+        {
+          "type": "table",
+          "region": {
+            "col": 0,
+            "row": 5,
+            "colSpan": 5,
+            "rowSpan": 7
+          },
+          "headers": [
+            "Stage",
+            "Tasks"
+          ],
+          "rows": [
+            [
+              "Complete",
+              "8"
+            ],
+            [
+              "Pending",
+              "2"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "region": {
+            "col": 5,
+            "row": 0,
+            "colSpan": 7,
+            "rowSpan": 12
+          },
+          "chart": {
+            "type": "bar",
+            "series": [
+              {
+                "name": "Tasks",
+                "labels": [
+                  "Complete",
+                  "Pending"
+                ],
+                "values": [
+                  8,
+                  2
+                ]
+              }
+            ],
+            "options": {
+              "barDir": "col",
+              "showLegend": false
+            }
+          }
+        }
+      ],
+      "notes": "Synthetic example, not operational results."
+    },
+    {
+      "id": "summary",
+      "layout": "components",
+      "title": "Generation policy",
+      "components": [
+        {
+          "type": "card",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 6,
+            "rowSpan": 7
+          },
+          "title": "Strict",
+          "body": [
+            "Registered layouts only",
+            "No styling overrides"
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 6,
+            "row": 0,
+            "colSpan": 6,
+            "rowSpan": 7
+          },
+          "title": "Adaptive",
+          "body": [
+            "Approved component types",
+            "Non-overlapping grid regions"
+          ]
+        },
+        {
+          "type": "text",
+          "region": {
+            "col": 0,
+            "row": 7,
+            "colSpan": 12,
+            "rowSpan": 5
+          },
+          "text": "Custom mode requires explicit permission and retains the same design and delivery checks."
+        }
+      ]
+    }
+  ]
+}

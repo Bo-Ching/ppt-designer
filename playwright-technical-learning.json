@@ -1,0 +1,247 @@
+{
+  "title": "Playwright：從可重現測試到平行執行",
+  "theme": "technical-learning",
+  "mode": "adaptive",
+  "width": 13.333,
+  "height": 7.5,
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "title",
+      "title": "Playwright：從可重現測試到平行執行",
+      "subtitle": "給軟體工程師的 5–8 分鐘技術導讀｜Technical-learning / Adaptive",
+      "notes": "本簡報以 Playwright 官方文件整理概念與程式碼示意。效益頁使用明確假設的模型計算，不代表真實案例或實測結果。"
+    },
+    {
+      "id": "execution-model",
+      "layout": "components",
+      "title": "核心執行模型：隔離、等待、平行",
+      "subtitle": "一個測試案例如何走完瀏覽器生命週期",
+      "components": [
+        {
+          "type": "process-flow",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 12,
+            "rowSpan": 4
+          },
+          "steps": [
+            "test()",
+            "Worker",
+            "BrowserContext",
+            "Page / Locator",
+            "expect()"
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 0,
+            "row": 4,
+            "colSpan": 6,
+            "rowSpan": 8
+          },
+          "title": "隔離：降低串測風險",
+          "body": [
+            "每個 test 取得獨立 BrowserContext",
+            "Cookies、storage、session state 不互相污染",
+            "失敗時較容易重現與定位"
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 6,
+            "row": 4,
+            "colSpan": 6,
+            "rowSpan": 8
+          },
+          "title": "等待：少寫手動 sleep",
+          "body": [
+            "操作前執行 actionability checks",
+            "expect 具備 auto-retry，等待條件成立",
+            "Timeout 仍是失敗訊號，不是無限等待"
+          ]
+        }
+      ],
+      "notes": "講解重點：Playwright Test 以 worker process 執行；每個測試預設使用獨立 BrowserContext。操作與 assertion 會等待條件成立，讓測試少依賴固定 sleep。\n\nSources:\nhttps://playwright.dev/docs/browser-contexts\nhttps://playwright.dev/docs/actionability\nhttps://playwright.dev/docs/test-parallel",
+      "sources": [
+        "Sources: Playwright isolation / auto-wait / parallelism docs"
+      ]
+    },
+    {
+      "id": "code-example",
+      "layout": "components",
+      "title": "程式碼：以語意 locator 驗證登入結果",
+      "subtitle": "TypeScript 示意；帳密與 URL 僅為 placeholder",
+      "components": [
+        {
+          "type": "code-block",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 8,
+            "rowSpan": 12
+          },
+          "title": "tests/login.spec.ts",
+          "code": "import { test, expect } from '@playwright/test';\n\ntest('登入後顯示儀表板', async ({ page }) => {\n  await page.goto('/login');\n  await page.getByLabel('Email').fill('dev@example.com');\n  await page.getByLabel('Password').fill('demo-only');\n  await page.getByRole('button', { name: '登入' }).click();\n\n  await expect(\n    page.getByRole('heading', { name: '儀表板' })\n  ).toBeVisible();\n});",
+          "highlight": [
+            3,
+            6,
+            7,
+            10,
+            11
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 8,
+            "row": 0,
+            "colSpan": 4,
+            "rowSpan": 12
+          },
+          "title": "閱讀重點",
+          "body": [
+            "getByLabel / getByRole 依使用者語意選取",
+            "expect 會等待 UI 達到條件",
+            "demo-only 是示意值，不是真實帳密",
+            "測試環境應從 fixture 或 secret 注入資料"
+          ]
+        }
+      ],
+      "notes": "程式碼為可編輯的 TypeScript 示意，不連到真實系統，也不包含真實帳密。getByLabel、getByRole、page.goto 與 expect/toBeVisible 的寫法依 Playwright 官方 Writing tests 文件；auto-wait 說明依 Actionability 文件。\n\nSources:\nhttps://playwright.dev/docs/writing-tests\nhttps://playwright.dev/docs/actionability",
+      "sources": [
+        "Sources: Playwright writing-tests / actionability docs"
+      ]
+    },
+    {
+      "id": "tool-comparison",
+      "layout": "components",
+      "title": "工具比較：選擇取決於控制面與測試邊界",
+      "subtitle": "功能定位比較；不是效能排名",
+      "components": [
+        {
+          "type": "table",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 12,
+            "rowSpan": 12
+          },
+          "headers": [
+            "工具",
+            "控制方式",
+            "執行／隔離特徵",
+            "適合切入"
+          ],
+          "rows": [
+            [
+              "Playwright",
+              "內建 Test runner + browser automation",
+              "Worker 平行；每個 test 有獨立 BrowserContext",
+              "E2E、跨瀏覽器 CI"
+            ],
+            [
+              "Selenium",
+              "W3C WebDriver API",
+              "由 driver / remote server 控制；可用 Grid 擴展",
+              "多語言、標準協定、既有生態"
+            ],
+            [
+              "Cypress",
+              "在應用程式同一 run loop",
+              "不依賴 Selenium/WebDriver；支援 Chrome-family、Firefox、WebKit",
+              "前端互動與 component testing"
+            ]
+          ]
+        }
+      ],
+      "notes": "比較基於各工具官方文件的架構與功能描述，不宣稱任何工具在所有專案中更快或更好。Playwright 的執行／隔離列依官方 parallelism 與 browser contexts 文件；Selenium 列依 WebDriver 文件；Cypress 列依官方首頁與 cross-browser testing 文件。\n\nSources:\nhttps://playwright.dev/docs/test-parallel\nhttps://playwright.dev/docs/browser-contexts\nhttps://www.selenium.dev/documentation/webdriver/\nhttps://docs.cypress.io/\nhttps://docs.cypress.io/app/guides/cross-browser-testing",
+      "sources": [
+        "Sources: official Playwright / Selenium / Cypress docs"
+      ]
+    },
+    {
+      "id": "quantified-benefit",
+      "layout": "components",
+      "title": "量化效益：用可驗證的假設估算 CI 時間",
+      "subtitle": "示意計算，非真實案例、非效能保證",
+      "components": [
+        {
+          "type": "kpi",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 4,
+            "rowSpan": 4
+          },
+          "label": "案例數（假設）",
+          "value": "120 tests",
+          "detail": "每個測試跑 3 個瀏覽器"
+        },
+        {
+          "type": "kpi",
+          "region": {
+            "col": 0,
+            "row": 4,
+            "colSpan": 4,
+            "rowSpan": 4
+          },
+          "label": "執行量",
+          "value": "360 runs",
+          "detail": "120 × 3 browsers"
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 0,
+            "row": 8,
+            "colSpan": 4,
+            "rowSpan": 4
+          },
+          "title": "推導",
+          "body": [
+            "每次 15 秒 → 5,400 秒",
+            "單工約 90 分鐘",
+            "6 workers 理想化約 15 分鐘"
+          ]
+        },
+        {
+          "type": "chart",
+          "region": {
+            "col": 4,
+            "row": 0,
+            "colSpan": 8,
+            "rowSpan": 12
+          },
+          "chart": {
+            "type": "bar",
+            "series": [
+              {
+                "name": "理論執行時間（分鐘）",
+                "labels": [
+                  "單工序列",
+                  "6 workers（示意）"
+                ],
+                "values": [
+                  90,
+                  15
+                ]
+              }
+            ],
+            "options": {
+              "barDir": "col",
+              "showLegend": false
+            }
+          }
+        }
+      ],
+      "notes": "所有數字均為示意模型，不代表真實團隊或 Playwright 實測案例。假設：120 個測試 × 3 個瀏覽器 = 360 次執行；每次 15 秒；單工序列時間 = 360 × 15 秒 = 5,400 秒 = 90 分鐘；6 workers 的理想化下界 = 90 ÷ 6 = 15 分鐘。實際時間還會受啟動成本、重試、測試不均衡、CI 排隊與外部服務影響。\n\nSource for parallel workers:\nhttps://playwright.dev/docs/test-parallel",
+      "sources": [
+        "Source: Playwright parallelism docs · model calculation"
+      ]
+    }
+  ]
+}

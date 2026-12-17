@@ -1,0 +1,8 @@
+{"errors": []}
+{
+  "slides": 1,
+  "issues": [],
+  "limitations": "Approximate text metrics; containment heuristic; axis-aligned connectors only; no inherited styles or complex group analysis. Visual review required."
+}
+{"errors": [], "scope": "Per-slide text presence, notes, native table cells, chart labels/values; not semantic fact checking."}
+/workspace/scratch/9de092d9b6ee/custom-work/published/v002/deck.pptx

@@ -1,0 +1,12 @@
+{
+  "name": "pptx-designer",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "test": "python tests/smoke.py && python tests/test_plan.py && python tests/test_enterprise.py",
+    "build": "python scripts/build.py"
+  },
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}

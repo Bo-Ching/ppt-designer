@@ -1,0 +1,474 @@
+{
+  "slides": 6,
+  "issues": [
+    {
+      "level": "warning",
+      "page": 1,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 1,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 2,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 3,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 4,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 4,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 4,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 4,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 4,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Consolas"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 5,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    },
+    {
+      "level": "warning",
+      "page": 6,
+      "rule": "font-unavailable",
+      "message": "Font measurement unavailable: Microsoft JhengHei"
+    }
+  ],
+  "limitations": "Approximate text metrics; containment heuristic; axis-aligned connectors only; no inherited styles or complex group analysis. Visual review required."
+}

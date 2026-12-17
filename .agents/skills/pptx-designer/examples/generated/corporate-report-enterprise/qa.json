@@ -1,0 +1,5 @@
+{
+  "slides": 3,
+  "issues": [],
+  "limitations": "Approximate text metrics; containment heuristic; axis-aligned connectors only; no inherited styles or complex group analysis. Visual review required."
+}

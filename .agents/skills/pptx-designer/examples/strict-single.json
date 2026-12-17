@@ -1,0 +1,8 @@
+{
+  "title": "標準化簡報測試",
+  "theme": "corporate-report",
+  "mode": "strict",
+  "slides": [
+    {"id":"strict-overview","layout":"two-column","title":"企業簡報品質控管","subtitle":"測試範例，非實際營運報告","cards":[{"title":"生成規範","body":["固定色票與字型","使用核准的版型"]},{"title":"發布前檢查","body":["驗證結構及內容","逐頁檢查預覽"]}],"notes":"本頁用於測試繁體中文及 Strict 模式。"}
+  ]
+}

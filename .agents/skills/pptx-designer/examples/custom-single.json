@@ -1,0 +1,38 @@
+{
+  "title": "Custom diagram",
+  "theme": "corporate-report",
+  "mode": "custom",
+  "slides": [
+    {
+      "id": "custom-flow",
+      "layout": "components",
+      "title": "Approval workflow",
+      "components": [
+        {
+          "type": "process-flow",
+          "box": {
+            "x": 0.6,
+            "y": 1.5,
+            "w": 12.1,
+            "h": 2.4
+          },
+          "steps": [
+            "Draft",
+            "Review",
+            "Approve"
+          ]
+        },
+        {
+          "type": "text",
+          "box": {
+            "x": 0.6,
+            "y": 4.2,
+            "w": 12.1,
+            "h": 1.3
+          },
+          "text": "Only validated drafts proceed to publication."
+        }
+      ]
+    }
+  ]
+}

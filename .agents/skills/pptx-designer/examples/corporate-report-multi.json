@@ -1,0 +1,90 @@
+{
+  "title": "Kubernetes Autoscaling",
+  "theme": "corporate-report",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Kubernetes Autoscaling",
+      "subtitle": "Dynamic Scaling & Resource Optimization"
+    },
+    {
+      "layout": "two-column",
+      "title": "Motivation",
+      "cards": [
+        {
+          "title": "Static configuration",
+          "body": [
+            "Fixed replica counts",
+            "Manual resource tuning"
+          ]
+        },
+        {
+          "title": "Dynamic configuration",
+          "body": [
+            "Scale based on metrics",
+            "Review resource requests"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "architecture",
+      "title": "Autoscaling mechanisms",
+      "cards": [
+        {
+          "title": "HPA",
+          "body": [
+            "Replica count"
+          ]
+        },
+        {
+          "title": "VPA",
+          "body": [
+            "Resource requests"
+          ]
+        },
+        {
+          "title": "CA",
+          "body": [
+            "Node capacity"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "two-column",
+      "title": "Quick Start",
+      "cards": [
+        {
+          "title": "HPA excerpt",
+          "code": "minReplicas: 2\nmaxReplicas: 10",
+          "highlight": [
+            1,
+            2
+          ]
+        },
+        {
+          "title": "VPA excerpt",
+          "code": "updatePolicy:\n  updateMode: Off",
+          "highlight": [
+            2
+          ]
+        }
+      ],
+      "notes": "Illustrative excerpts, not deployable manifests."
+    },
+    {
+      "layout": "summary",
+      "title": "Best practices",
+      "cards": [
+        {
+          "title": "Recommended approach",
+          "body": [
+            "HPA automatic scaling + VPA recommendations",
+            "Validate available cluster capacity"
+          ]
+        }
+      ]
+    }
+  ]
+}

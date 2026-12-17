@@ -1,0 +1,248 @@
+{
+  "title": "Playwright：從人工回歸到可持續的 E2E 測試",
+  "theme": "technical-learning",
+  "mode": "adaptive",
+  "width": 13.333,
+  "height": 7.5,
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "title",
+      "title": "Playwright：從人工回歸到可持續的 E2E 測試",
+      "subtitle": "給軟體工程師的 5–8 分鐘技術導讀｜Technical-learning / Adaptive",
+      "notes": "內容以使用者提供的 Playwright 參考資料為主，並以 Playwright、Selenium、Cypress 官方文件補足工具比較。效益頁的數字明確標註為模擬情境，不代表真實案例或實測結果。"
+    },
+    {
+      "id": "problem-to-pipeline",
+      "layout": "components",
+      "title": "從人工回歸到 CI/CD：Playwright 的切入點",
+      "subtitle": "把重複操作變成可重跑、可追蹤的 E2E 測試流程",
+      "components": [
+        {
+          "type": "process-flow",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 12,
+            "rowSpan": 4
+          },
+          "steps": [
+            "Git Push",
+            "CI/CD Pipeline",
+            "Playwright Test",
+            "測試報告",
+            "Deploy / 修正"
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 0,
+            "row": 4,
+            "colSpan": 6,
+            "rowSpan": 8
+          },
+          "title": "人工回歸的問題",
+          "body": [
+            "功能更新後，必須重新執行回歸測試",
+            "容易遺漏操作情境",
+            "不同瀏覽器可能得到不同結果",
+            "重複性測試占用工程師時間"
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 6,
+            "row": 4,
+            "colSpan": 6,
+            "rowSpan": 8
+          },
+          "title": "Playwright 提供的能力",
+          "body": [
+            "支援 Chromium、Firefox、WebKit",
+            "自動等待元素達到可操作狀態",
+            "支援平行測試與 CI/CD",
+            "Screenshot、Video、Trace 協助除錯"
+          ]
+        }
+      ],
+      "notes": "流程圖依使用者提供的 CI/CD Mermaid 流程整理。右側能力清單依使用者提供資料，並以 Playwright 官方文件補充：測試可在多瀏覽器 project 執行，測試預設可平行於 worker 中執行，並提供追蹤與報告機制。\n\nPrimary source: user-provided Playwright reference text (Pasted text.txt).\nOfficial sources:\nhttps://playwright.dev/docs/test-parallel\nhttps://playwright.dev/docs/test-configuration\nhttps://playwright.dev/docs/actionability",
+      "sources": [
+        "Sources: user reference + Playwright official docs"
+      ]
+    },
+    {
+      "id": "code-and-commands",
+      "layout": "components",
+      "title": "程式碼：用語意 locator 驗證登入結果",
+      "subtitle": "TypeScript 示意；實際執行需要對應網站、測試帳號與 baseURL",
+      "components": [
+        {
+          "type": "code-block",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 8,
+            "rowSpan": 12
+          },
+          "title": "tests/login.spec.ts",
+          "code": "import { test, expect } from '@playwright/test';\n\ntest('login successfully', async ({ page }) => {\n  await page.goto('/login');\n\n  await page.getByLabel('Username').fill('testuser');\n  await page.getByLabel('Password').fill('testpassword');\n\n  await page.getByRole('button', {\n    name: 'Login'\n  }).click();\n\n  await expect(page).toHaveURL(/dashboard/);\n});",
+          "highlight": [
+            3,
+            6,
+            7,
+            9,
+            12,
+            14
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 8,
+            "row": 0,
+            "colSpan": 4,
+            "rowSpan": 12
+          },
+          "title": "執行方式",
+          "body": [
+            "npm init playwright@latest",
+            "npx playwright test",
+            "npx playwright show-report",
+            "測試帳密與 URL 僅為示意",
+            "實際專案應設定 baseURL 與安全測試資料"
+          ]
+        }
+      ],
+      "notes": "程式碼沿用使用者提供的登入測試示意，未宣稱可直接連到真實系統；testuser、testpassword 與 /login 都是示意值。執行指令亦來自使用者提供資料。Playwright 官方文件說明 page.goto、語意 locator 與 expect assertion 的使用方式，並指出操作與 assertion 會等待條件成立。\n\nPrimary source: user-provided Playwright reference text (Pasted text.txt).\nOfficial sources:\nhttps://playwright.dev/docs/writing-tests\nhttps://playwright.dev/docs/actionability",
+      "sources": [
+        "Sources: user code example + Playwright writing-tests docs"
+      ]
+    },
+    {
+      "id": "tool-comparison",
+      "layout": "components",
+      "title": "工具比較：先看控制面，再看測試邊界",
+      "subtitle": "功能定位比較；不是效能排名",
+      "components": [
+        {
+          "type": "table",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 12,
+            "rowSpan": 12
+          },
+          "headers": [
+            "工具",
+            "控制方式",
+            "執行／隔離特徵",
+            "適合切入"
+          ],
+          "rows": [
+            [
+              "Playwright",
+              "內建 Test runner + browser automation",
+              "Worker 平行；每個 test 有獨立 BrowserContext",
+              "E2E、跨瀏覽器 CI"
+            ],
+            [
+              "Selenium",
+              "W3C WebDriver API",
+              "由 driver / remote server 控制；可用 Grid 擴展",
+              "多語言、標準協定、既有生態"
+            ],
+            [
+              "Cypress",
+              "在應用程式同一 run loop",
+              "不依賴 Selenium/WebDriver；支援 Chrome-family、Firefox、WebKit",
+              "前端互動與 component testing"
+            ]
+          ]
+        }
+      ],
+      "notes": "比較基於各工具官方文件的架構與功能描述，不宣稱任何工具在所有專案中更快或更好。Playwright 列依官方 parallelism 與 browser contexts 文件；Selenium 列依 WebDriver 文件；Cypress 列依官方架構與跨瀏覽器文件。\n\nSources:\nhttps://playwright.dev/docs/test-parallel\nhttps://playwright.dev/docs/browser-contexts\nhttps://www.selenium.dev/documentation/webdriver/\nhttps://docs.cypress.io/\nhttps://docs.cypress.io/app/guides/cross-browser-testing",
+      "sources": [
+        "Sources: official Playwright / Selenium / Cypress docs"
+      ]
+    },
+    {
+      "id": "simulated-benefit",
+      "layout": "components",
+      "title": "模擬導入效益：把假設寫清楚，才能驗證",
+      "subtitle": "假設情境，非真實案例、非效能保證",
+      "components": [
+        {
+          "type": "kpi",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 4,
+            "rowSpan": 4
+          },
+          "label": "單次回歸測試",
+          "value": "87.5% ↓",
+          "detail": "120 → 15 分鐘（模擬）"
+        },
+        {
+          "type": "kpi",
+          "region": {
+            "col": 0,
+            "row": 4,
+            "colSpan": 4,
+            "rowSpan": 4
+          },
+          "label": "每週節省",
+          "value": "5.25 小時",
+          "detail": "360 → 45 分鐘（每週 3 次）"
+        },
+        {
+          "type": "kpi",
+          "region": {
+            "col": 0,
+            "row": 8,
+            "colSpan": 4,
+            "rowSpan": 4
+          },
+          "label": "測試涵蓋率",
+          "value": "+25 pp",
+          "detail": "70% → 95%（模擬）"
+        },
+        {
+          "type": "chart",
+          "region": {
+            "col": 4,
+            "row": 0,
+            "colSpan": 8,
+            "rowSpan": 12
+          },
+          "chart": {
+            "type": "bar",
+            "series": [
+              {
+                "name": "單次測試耗時（分鐘；模擬）",
+                "labels": [
+                  "導入前",
+                  "導入後"
+                ],
+                "values": [
+                  120,
+                  15
+                ]
+              }
+            ],
+            "options": {
+              "barDir": "col",
+              "showLegend": false
+            }
+          }
+        }
+      ],
+      "notes": "本頁完全採用使用者提供的「模擬導入效益」數據，並在標題、副標題、KPI 與圖表系列中標註模擬，不能解讀為真實案例。假設專案有 50 個回歸測試案例：單次回歸測試 120→15 分鐘；每週執行 3 次，週耗時 360→45 分鐘；涵蓋率 70%→95%。推導：120−15=105 分鐘，105/120=87.5%；360−45=315 分鐘=5.25 小時；95%−70%=25 個百分點。資料尚未納入測試腳本開發與維護成本。\n\nPrimary source: user-provided Playwright reference text (Pasted text.txt).\nParallel execution context:\nhttps://playwright.dev/docs/test-parallel",
+      "sources": [
+        "Source: user-provided simulated benefit table"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+const fs=require('fs'),path=require('path'),cp=require('child_process'),PptxGenJS=require('pptxgenjs');
+const [input,out,flag,id]=process.argv.slice(2);
+if(!input||!out||(flag&&flag!=='--slide')||(flag&&!id))throw Error('Usage: node scripts/generate.js PLAN OUTPUT [--slide ID]');
+const root=path.resolve(__dirname,'..');
+cp.execFileSync(process.env.PPTX_PYTHON||'python',[path.join(__dirname,'validate-plan.py'),path.resolve(input)],{stdio:'inherit'});
+const p=JSON.parse(fs.readFileSync(input)), t=JSON.parse(fs.readFileSync(path.join(root,'themes',(p.theme||'technical-learning')+'.json')));
+const W=p.width||13.333333,H=p.height||7.5,ppt=new PptxGenJS();
+ppt.defineLayout({name:'CUSTOM',width:W,height:H});ppt.layout='CUSTOM';ppt.author='PPTX Designer';ppt.title=p.title;
+const render=require('../lib/render-slide');
+let count=0;
+p.slides.forEach((d,i)=>{if(!flag||(d.id||'slide-'+String(i+1).padStart(3,'0'))===id){render(ppt,p,t,W,H,d,i);count++;}});
+if(!count)throw Error('Unknown slide ID');
+ppt.writeFile({fileName:out}).catch(e=>{console.error(e);process.exitCode=1;});

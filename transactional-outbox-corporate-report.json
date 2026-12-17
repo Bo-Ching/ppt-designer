@@ -1,0 +1,296 @@
+{
+  "title": "Transactional Outbox：資料與事件可靠銜接",
+  "theme": "corporate-report",
+  "mode": "adaptive",
+  "width": 13.333,
+  "height": 7.5,
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "title",
+      "title": "Transactional Outbox：資料與事件可靠銜接",
+      "subtitle": "給具備基礎開發經驗工程師的 8–10 分鐘技術分享｜AWS Prescriptive Guidance",
+      "sources": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
+      ],
+      "notes": "本簡報依 AWS Prescriptive Guidance 的 Transactional Outbox 文件整理；不延伸推導未在文件中提供的效能、成本或可靠度數據。"
+    },
+    {
+      "id": "dual-write-problem",
+      "layout": "components",
+      "title": "問題定義：一次操作，卻要同時寫入兩個系統",
+      "subtitle": "雙寫失敗時，資料庫與下游服務可能看見不同世界",
+      "components": [
+        {
+          "type": "process-flow",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 12,
+            "rowSpan": 4
+          },
+          "steps": [
+            "Service request",
+            "Database write",
+            "Event notification"
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 0,
+            "row": 5,
+            "colSpan": 6,
+            "rowSpan": 7
+          },
+          "title": "失敗情境 A｜資料已寫入，事件沒送到",
+          "body": [
+            "下游服務不知道資料已變更",
+            "資料與流程狀態逐漸不一致",
+            "需要補送、重試或人工對帳"
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 6,
+            "row": 5,
+            "colSpan": 6,
+            "rowSpan": 7
+          },
+          "title": "失敗情境 B｜資料回滾，事件卻已送出",
+          "body": [
+            "下游依事件做了不該發生的處理",
+            "可能造成資料污染或錯誤副作用",
+            "兩個操作無法自然地一起回滾"
+          ]
+        }
+      ],
+      "sources": [
+        "AWS Prescriptive Guidance｜Transactional outbox pattern｜Intent & Motivation"
+      ],
+      "notes": "AWS 文件將此稱為 dual write operations issue。適用情境包括：資料庫更新會觸發事件通知、需要跨兩個服務維持操作原子性，以及實作 event sourcing。"
+    },
+    {
+      "id": "outbox-architecture",
+      "layout": "components",
+      "title": "核心做法：把事件先寫進同一個交易",
+      "subtitle": "業務資料與 outbox row 一起 commit，再由獨立服務轉送事件",
+      "components": [
+        {
+          "type": "process-flow",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 12,
+            "rowSpan": 5
+          },
+          "steps": [
+            "API / Service",
+            "DB transaction\nDomain + Outbox",
+            "Event processor",
+            "Amazon SQS",
+            "Consumer service"
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 0,
+            "row": 6,
+            "colSpan": 6,
+            "rowSpan": 6
+          },
+          "title": "Commit 成功",
+          "body": [
+            "業務資料與事件列同時可見",
+            "處理服務讀取已 commit 的 outbox row",
+            "事件送入 SQS 後再清理 outbox"
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 6,
+            "row": 6,
+            "colSpan": 6,
+            "rowSpan": 6
+          },
+          "title": "Rollback 失敗",
+          "body": [
+            "業務資料與 outbox 更新一起回滾",
+            "不會留下可被轉送的孤兒事件",
+            "降低下游資料不一致風險"
+          ]
+        }
+      ],
+      "sources": [
+        "AWS Prescriptive Guidance｜Transactional outbox pattern｜Outbox table implementation"
+      ],
+      "notes": "AWS 的關聯式範例使用 RDS、outbox table、事件處理服務與 SQS。outbox table 保存 timestamp 與 sequence number，事件處理服務依序讀取已提交的資料並發送到 SQS。"
+    },
+    {
+      "id": "implementation-options",
+      "layout": "components",
+      "title": "兩種落地路徑：Outbox Table 或 CDC",
+      "subtitle": "選擇取決於資料庫能力、事件來源與順序需求",
+      "components": [
+        {
+          "type": "table",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 12,
+            "rowSpan": 9
+          },
+          "headers": [
+            "方案",
+            "AWS 文件範例",
+            "事件來源",
+            "設計重點"
+          ],
+          "rows": [
+            [
+              "Outbox table",
+              "RDS + SQS",
+              "同一交易寫入業務表與 outbox table",
+              "可保存 timestamp / sequence；處理服務輪詢並轉送"
+            ],
+            [
+              "Change data capture",
+              "DynamoDB Streams + Lambda + SQS",
+              "資料表 item-level 修改事件",
+              "省去額外追蹤表；Streams 以時間順序捕捉變更"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "region": {
+            "col": 0,
+            "row": 10,
+            "colSpan": 12,
+            "rowSpan": 2
+          },
+          "text": "共同原則：事件處理仍需面對重複、順序與消費端冪等；這不是把一致性問題交給訊息佇列就自動消失。"
+        }
+      ],
+      "sources": [
+        "AWS Guidance｜Outbox table",
+        "AWS Guidance｜CDC"
+      ],
+      "notes": "Outbox table 適合關聯式資料庫與顯式事件資料；CDC 適合已具備變更串流能力的資料庫。AWS 文件以 DynamoDB Streams 捕捉 item-level 修改，再由 Lambda 發送到 SQS。"
+    },
+    {
+      "id": "implementation-code",
+      "layout": "components",
+      "title": "程式碼：業務資料與事件必須在同一交易保存",
+      "subtitle": "交易邊界解決「是否一起成功」；事件轉送則由另一個處理服務負責",
+      "components": [
+        {
+          "type": "code-block",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 7,
+            "rowSpan": 12
+          },
+          "title": "Spring transaction（AWS 範例節錄）",
+          "code": "@PostMapping(\"/flights\")\n@Transactional\npublic Flight createFlight(@Valid @RequestBody Flight flight) {\n    Flight saved = flightRepository.save(flight);\n    JsonNode payload = objectMapper\n        .convertValue(flight, JsonNode.class);\n\n    outboxRepository.save(new FlightOutbox(\n        flight.getId().toString(),\n        EventType.FLIGHT_BOOKED,\n        payload));\n    return saved;\n}",
+          "highlight": [
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 7,
+            "row": 0,
+            "colSpan": 5,
+            "rowSpan": 12
+          },
+          "title": "讀這段程式碼的三個重點",
+          "body": [
+            "@Transactional 包住業務資料與 outbox 寫入",
+            "事件 payload 與 aggregate / event type 一起保存",
+            "獨立服務定期掃描、送 SQS；成功後才刪除 outbox row"
+          ]
+        }
+      ],
+      "sources": [
+        "AWS Prescriptive Guidance｜Sample code"
+      ],
+      "notes": "程式碼依 AWS 文件的 Spring 範例節錄並整理命名。文件另提供定期掃描 outbox、批次建立 SQS message entries、成功後刪除 outbox entities 的範例。"
+    },
+    {
+      "id": "operational-checklist",
+      "layout": "components",
+      "title": "導入前檢核：Outbox 解決雙寫，不等於解決所有分散式一致性",
+      "subtitle": "把可靠性責任清楚分配給 producer、processor 與 consumer",
+      "components": [
+        {
+          "type": "card",
+          "region": {
+            "col": 0,
+            "row": 0,
+            "colSpan": 4,
+            "rowSpan": 9
+          },
+          "title": "消費端：冪等",
+          "body": [
+            "SQS Standard 可能至少一次投遞",
+            "同一事件可能被處理多次",
+            "以 message ID / event ID 去重"
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 4,
+            "row": 0,
+            "colSpan": 4,
+            "rowSpan": 9
+          },
+          "title": "事件：順序",
+          "body": [
+            "以 timestamp / sequence number 保留順序",
+            "需要順序時評估 SQS FIFO",
+            "Rollback 不應發出事件"
+          ]
+        },
+        {
+          "type": "card",
+          "region": {
+            "col": 8,
+            "row": 0,
+            "colSpan": 4,
+            "rowSpan": 9
+          },
+          "title": "邊界：跨服務交易",
+          "body": [
+            "Outbox 主要處理本地資料庫與事件通知",
+            "若交易橫跨多個資料存放區",
+            "依 AWS 建議評估 Saga orchestration"
+          ]
+        },
+        {
+          "type": "text",
+          "region": {
+            "col": 0,
+            "row": 10,
+            "colSpan": 12,
+            "rowSpan": 2
+          },
+          "text": "帶走一句話：先把「資料變更」與「要發出的事件」原子地保存，再用可重試、可觀測、可冪等的處理流程把事件送出去。"
+        }
+      ],
+      "sources": [
+        "AWS Guidance｜Considerations",
+        "AWS Guidance｜Outbox table"
+      ],
+      "notes": "AWS 文件列出的考量包括 duplicate messages、notification order、transaction rollback，以及跨服務資料存放區時使用 saga orchestration。SQS Standard 至少一次投遞；需要順序與 exactly-once processing 時可評估 FIFO，但消費端冪等仍應視為設計責任。"
+    }
+  ]
+}
